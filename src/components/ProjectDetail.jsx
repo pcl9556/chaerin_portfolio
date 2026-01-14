@@ -107,6 +107,7 @@ const projectsData = [
                 title: '데이터 모델링 & DB 설계 (Main DBA Role)',
                 image: '/project_images/tissue_architecture.png',
                 imageLabel: 'System Architecture',
+                imageStyle: { maxWidth: '600px' },
                 details: [
                     'MySQL 스키마 전담 설계: 회원, 화장실, 리뷰, 신고, 벌점 등 전체 테이블 구조 설계',
                     '데이터 무결성 확보: 정규화 원칙 준수 및 FK, UNIQUE 제약조건의 전략적 활용',
