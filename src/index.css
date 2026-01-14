@@ -1,0 +1,172 @@
+:root {
+  /* Soft Light Theme Palette */
+  --bg-primary: #f4f4f5;
+  /* Light gray background for stability */
+  --bg-secondary: #ffffff;
+  /* White for cards/sections to pop */
+  --text-primary: #09090b;
+  /* Almost pure black */
+  --text-secondary: #52525b;
+  /* Dark gray for secondary text */
+  --text-tertiary: #a1a1aa;
+  /* Medium gray for subtle text */
+  --border-light: #e4e4e7;
+  --border-medium: #d4d4d8;
+  --action-hover: #e4e4e7;
+
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+  --spacing-xl: 8rem;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Utility classes */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+.section {
+  padding: var(--spacing-xl) 0;
+}
+
+.contributions-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .contributions-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background-color: white !important;
+    color: black !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-size: 11px !important;
+    /* Decrease base font size */
+    zoom: 0.8 !important;
+    /* Scale down entire page */
+  }
+
+  .container {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  .section {
+    padding: 1rem 0 !important;
+  }
+
+  /* Reset navbar space */
+  div[style*="paddingTop: '120px'"] {
+    padding-top: 0 !important;
+  }
+
+  /* Compact Key Features and other Grids */
+  div[style*="display: 'grid'"],
+  div[style*="gap: '1.5rem'"] {
+    gap: 1rem !important;
+  }
+
+  /* Compact Card Padding */
+  div[style*="padding: '1.5rem'"] {
+    padding: 1rem !important;
+    border: 1px solid #ddd !important;
+  }
+
+  /* Compact Headings */
+  h1 {
+    font-size: 20px !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  h2 {
+    font-size: 16px !important;
+    margin-top: 1.5rem !important;
+    margin-bottom: 0.8rem !important;
+  }
+
+  h3 {
+    font-size: 13px !important;
+    margin-top: 1rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  /* Compact Lists */
+  ul {
+    margin-bottom: 0.5rem !important;
+  }
+
+  li {
+    margin-bottom: 0.2rem !important;
+  }
+
+  /* Ensure page breaks don't cut off content awkwardly */
+  h1,
+  h2,
+  h3,
+  div[style*="backgroundColor: 'var(--bg-secondary)'"] {
+    page-break-after: avoid;
+    break-inside: avoid;
+  }
+
+  img {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    max-width: 100% !important;
+  }
+
+  p,
+  li {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
